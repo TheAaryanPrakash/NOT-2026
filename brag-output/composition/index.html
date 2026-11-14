@@ -1,0 +1,158 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#050708"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#ffffff"},
+    {"id":"color-accent","type":"color","label":"Accent (cyan)","default":"#22e5ee"},
+    {"id":"color-accent-2","type":"color","label":"Accent (red)","default":"#f2394a"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Space Grotesk"},
+    {"id":"font-mono","type":"string","label":"Mono font","default":"JetBrains Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050708;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="19.7"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Scene 1: Hook — 0 to 2.7s -->
+      <div
+        id="scene-hook"
+        class="clip"
+        data-composition-id="scene-hook"
+        data-start="0"
+        data-duration="2.7"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-hook.html"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2: Reveal — 2.7 to 5.7s -->
+      <div
+        id="scene-reveal"
+        class="clip"
+        data-composition-id="scene-reveal"
+        data-start="2.7"
+        data-duration="3.0"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-reveal.html"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3: AI Generator — 5.7 to 11.2s -->
+      <div
+        id="scene-generator"
+        class="clip"
+        data-composition-id="scene-generator"
+        data-start="5.7"
+        data-duration="5.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-generator.html"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4: Result (stat counters) — 11.2 to 15.2s -->
+      <div
+        id="scene-result"
+        class="clip"
+        data-composition-id="scene-result"
+        data-start="11.2"
+        data-duration="4.0"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-result.html"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 5: Quiz + Outro — 15.2 to 19.7s -->
+      <div
+        id="scene-quiz-outro"
+        class="clip"
+        data-composition-id="scene-quiz-outro"
+        data-start="15.2"
+        data-duration="4.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-quiz-outro.html"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Music bed: full length, ducks under voiceover, fades under the outro hold -->
+      <audio
+        id="music"
+        class="clip"
+        data-start="0"
+        data-duration="19.7"
+        data-track-index="10"
+        data-volume="1"
+        data-automation='{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:2.5,&quot;v&quot;:1},{&quot;t&quot;:2.8,&quot;v&quot;:0.13,&quot;curve&quot;:-0.3},{&quot;t&quot;:14.8,&quot;v&quot;:0.13},{&quot;t&quot;:15.3,&quot;v&quot;:1,&quot;curve&quot;:0.3},{&quot;t&quot;:17.8,&quot;v&quot;:1},{&quot;t&quot;:19.6,&quot;v&quot;:0}]}]}'
+        src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Voiceover: starts at the reveal, carries through the result scene -->
+      <audio
+        id="voiceover"
+        class="clip"
+        data-start="2.7"
+        data-duration="12.5"
+        data-track-index="11"
+        data-volume="1"
+        src="assets/voiceover.wav"
+      ></audio>
+
+      <!-- SFX: scene 1 hook glow-pulse ticks -->
+      <audio id="sfx-hook-1" class="clip" data-start="0.1" data-duration="0.1" data-track-index="12" data-volume="0.7" src="assets/sfx/click1.ogg"></audio>
+      <audio id="sfx-hook-2" class="clip" data-start="1.1" data-duration="0.06" data-track-index="13" data-volume="0.7" src="assets/sfx/click2.ogg"></audio>
+
+      <!-- SFX: scene 2 wordmark landing chime — beat-locked: 3.02s -->
+      <audio id="sfx-reveal-chime" class="clip" data-start="3.02" data-duration="0.3" data-track-index="14" data-volume="0.8" src="assets/sfx/impactBell_heavy_004.ogg"></audio>
+
+      <!-- SFX: scene 3 typing ticks + generate press (beat-locked: 8.52s) -->
+      <audio id="sfx-type-1" class="clip" data-start="6.3" data-duration="0.25" data-track-index="15" data-volume="0.45" src="assets/sfx/keypress-001.wav"></audio>
+      <audio id="sfx-type-2" class="clip" data-start="6.9" data-duration="0.25" data-track-index="15" data-volume="0.45" src="assets/sfx/keypress-005.wav"></audio>
+      <audio id="sfx-type-3" class="clip" data-start="7.5" data-duration="0.25" data-track-index="15" data-volume="0.45" src="assets/sfx/keypress-010.wav"></audio>
+      <audio id="sfx-type-4" class="clip" data-start="8.1" data-duration="0.25" data-track-index="15" data-volume="0.45" src="assets/sfx/keypress-014.wav"></audio>
+      <audio id="sfx-generate-press" class="clip" data-start="8.52" data-duration="0.1" data-track-index="16" data-volume="0.75" src="assets/sfx/click1.ogg"></audio>
+
+      <!-- SFX: scene 4 counter landing ticks -->
+      <audio id="sfx-count-1" class="clip" data-start="12.8" data-duration="0.32" data-track-index="17" data-volume="0.6" src="assets/sfx/switch1.ogg"></audio>
+      <audio id="sfx-count-2" class="clip" data-start="14.62" data-duration="0.3" data-track-index="18" data-volume="0.6" src="assets/sfx/switch2.ogg"></audio>
+
+      <!-- SFX: scene 5 quiz success tick + outro chime (beat-locked: 18.02s) -->
+      <audio id="sfx-quiz-correct" class="clip" data-start="16.2" data-duration="0.37" data-track-index="19" data-volume="0.65" src="assets/sfx/switch3.ogg"></audio>
+      <audio id="sfx-outro-chime" class="clip" data-start="18.02" data-duration="0.3" data-track-index="20" data-volume="0.8" src="assets/sfx/impactBell_heavy_004.ogg"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

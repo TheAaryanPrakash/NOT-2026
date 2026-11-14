@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-quiz-outro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 5 — Quiz + Outro</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Space Grotesk";
+          src: url("assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+          font-weight: 700;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        #root {
+          position: absolute;
+          inset: 0;
+          background: #050708;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          font-family: Inter, sans-serif;
+        }
+
+        /* --- quiz card --- */
+        .quiz-card {
+          position: relative;
+          width: 860px;
+          padding: 48px 56px;
+          border-radius: 24px;
+          background: #0e1215;
+          border: 1px solid #1f2529;
+          opacity: 0;
+          filter: blur(8px);
+        }
+        .quiz-q {
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 700;
+          font-size: 34px;
+          color: #ffffff;
+          opacity: 0;
+        }
+        .quiz-options {
+          margin-top: 28px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .quiz-opt {
+          position: relative;
+          padding: 18px 26px;
+          border-radius: 12px;
+          border: 1px solid #1f2529;
+          background: #050708;
+          color: #d1d5db;
+          font-size: 28px;
+          opacity: 0;
+        }
+        .quiz-opt.is-correct {
+          border-color: #22e5ee;
+        }
+        .quiz-check {
+          position: absolute;
+          right: 22px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #22e5ee;
+          font-size: 26px;
+          font-weight: 700;
+          opacity: 0;
+        }
+        .quiz-cursor {
+          position: absolute;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          background: rgba(34, 229, 238, 0.85);
+          box-shadow: 0 0 18px rgba(34, 229, 238, 0.7);
+          opacity: 0;
+          left: 760px;
+          top: 198px;
+        }
+
+        /* --- outro --- */
+        .outro-wrap {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
+        }
+        .outro-glow {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 820px;
+          height: 820px;
+          margin-top: -410px;
+          margin-left: -410px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(34, 229, 238, 0.3) 0%, rgba(34, 229, 238, 0) 65%);
+          opacity: 0;
+          filter: blur(10px);
+        }
+        .outro-mark {
+          position: relative;
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 700;
+          font-size: 150px;
+          color: #ffffff;
+          letter-spacing: -0.01em;
+          opacity: 0;
+          filter: blur(8px);
+        }
+        .outro-mark .dot { color: #22e5ee; }
+        .outro-tag {
+          position: relative;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          color: #9ca3af;
+          opacity: 0;
+        }
+        .outro-btn {
+          position: relative;
+          margin-top: 18px;
+          padding: 18px 54px;
+          border-radius: 12px;
+          background: #22e5ee;
+          color: #050708;
+          font-weight: 700;
+          font-size: 28px;
+          opacity: 0;
+        }
+        .outro-url {
+          position: relative;
+          margin-top: 10px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 20px;
+          color: #9ca3af;
+          opacity: 0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-quiz-outro" data-width="1920" data-height="1080">
+        <div id="quiz-card" class="clip quiz-card" data-start="0" data-duration="1.8" data-track-index="0">
+          <div id="quiz-q" class="quiz-q">What's the cell's powerhouse?</div>
+          <div class="quiz-options">
+            <div id="quiz-opt-1" class="quiz-opt is-correct">
+              Mitochondria
+              <span id="quiz-check" class="quiz-check">✓</span>
+            </div>
+            <div id="quiz-opt-2" class="quiz-opt">Nucleus</div>
+            <div id="quiz-opt-3" class="quiz-opt">Ribosome</div>
+          </div>
+          <div id="quiz-cursor" class="quiz-cursor"></div>
+        </div>
+
+        <div id="outro" class="clip outro-wrap" data-start="1.8" data-duration="2.7" data-track-index="1">
+          <div id="outro-glow" class="outro-glow"></div>
+          <div id="outro-mark" class="outro-mark">NOT<span class="dot">.</span></div>
+          <div id="outro-tag" class="outro-tag">🌙 Notes on Time</div>
+          <div id="outro-btn" class="outro-btn">Get Started</div>
+          <div id="outro-url" class="outro-url" data-layout-ignore>notes-on-time.vercel.app</div>
+        </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          // --- quiz card (local 0 - 1.8) ---
+          tl.fromTo("#quiz-card", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 0);
+          tl.fromTo("#quiz-q", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power2.out" }, 0);
+          tl.fromTo("#quiz-opt-1", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.3);
+          tl.fromTo("#quiz-opt-2", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.38);
+          tl.fromTo("#quiz-opt-3", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.46);
+          tl.fromTo("#quiz-cursor", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 0.75);
+          // tap — success tick SFX in root lands here (abs 16.2s)
+          tl.to("#quiz-cursor", { scale: 0.7, duration: 0.08, ease: "power2.in" }, 1.0);
+          tl.to("#quiz-cursor", { scale: 1, opacity: 0, duration: 0.1, ease: "power2.out" }, 1.08);
+          tl.fromTo("#quiz-check", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(1.4)" }, 1.05);
+
+          // --- outro (local 1.8 - 4.5) ---
+          tl.fromTo("#outro-glow", { opacity: 0, scale: 0.85 }, { opacity: 0.5, scale: 1, duration: 0.3, ease: "power2.out" }, 1.8);
+          tl.fromTo("#outro-mark", { opacity: 0, filter: "blur(8px)", scale: 0.86 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.32, ease: "expo.out" }, 1.8);
+          tl.fromTo("#outro-tag", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 2.2);
+          tl.fromTo("#outro-btn", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 2.3);
+          // glow-pulse on the button — beat-locked: 18.02s absolute (local 2.82s = 18.02 - 15.2 scene start)
+          tl.to("#outro-btn", { boxShadow: "0 0 55px -5px rgba(34,229,238,0.6)", scale: 1.04, duration: 0.18, ease: "power2.out" }, 2.82);
+          tl.to("#outro-btn", { boxShadow: "0 0 0px rgba(34,229,238,0)", scale: 1, duration: 0.3, ease: "power2.inOut" }, 3.0);
+          tl.fromTo("#outro-url", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 2.9);
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene-quiz-outro"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

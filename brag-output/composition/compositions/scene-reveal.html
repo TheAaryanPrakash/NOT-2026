@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-reveal">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 2 — Reveal</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Space Grotesk";
+          src: url("assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+          font-weight: 700;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        #root {
+          position: absolute;
+          inset: 0;
+          background: #050708;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+        .reveal-wrap {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+        }
+        .reveal-glow {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 900px;
+          height: 900px;
+          margin-top: -450px;
+          margin-left: -450px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(34, 229, 238, 0.32) 0%, rgba(34, 229, 238, 0) 65%);
+          opacity: 0;
+          filter: blur(10px);
+        }
+        .reveal-mark {
+          position: relative;
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 700;
+          font-size: 180px;
+          color: #ffffff;
+          letter-spacing: -0.01em;
+          opacity: 0;
+          filter: blur(8px);
+        }
+        .reveal-mark .dot { color: #22e5ee; }
+        .reveal-tag {
+          position: relative;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          color: #9ca3af;
+          opacity: 0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-reveal" data-width="1920" data-height="1080">
+        <div class="reveal-wrap">
+          <div id="reveal-glow" class="clip reveal-glow" data-start="0" data-duration="3.0" data-track-index="0"></div>
+          <div id="reveal-mark" class="clip reveal-mark" data-start="0" data-duration="3.0" data-track-index="1">NOT<span class="dot">.</span></div>
+          <div id="reveal-tag" class="clip reveal-tag" data-start="0.45" data-duration="2.55" data-track-index="2">🌙 Notes on Time</div>
+        </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          // wordmark zoom-slam — beat-locked: 3.02s absolute (local 0.32s = 3.02 - 2.70 scene start)
+          tl.fromTo("#reveal-mark", { opacity: 0, filter: "blur(8px)", scale: 0.84 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.32, ease: "expo.out" }, 0);
+          tl.fromTo("#reveal-glow", { opacity: 0, scale: 0.85 }, { opacity: 0.58, scale: 1, duration: 0.34, ease: "power2.out" }, 0);
+
+          // tagline settles just after
+          tl.fromTo("#reveal-tag", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.45);
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene-reveal"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-result">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 4 — Result</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        #root {
+          position: absolute;
+          inset: 0;
+          background: #050708;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+        .res-row {
+          display: flex;
+          gap: 140px;
+          align-items: flex-end;
+          padding-bottom: 28px;
+          border-bottom: 2px solid #1f2529;
+        }
+        .res-stat {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .res-count {
+          position: relative;
+          width: 320px;
+          height: 220px;
+          --accent: #22e5ee;
+        }
+        .res-label {
+          margin-top: 18px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: #9ca3af;
+          opacity: 0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-result" data-width="1920" data-height="1080">
+        <div class="res-row">
+          <div class="res-stat">
+            <div
+              id="res-count-sets"
+              class="clip res-count"
+              data-composition-id="res-count-sets"
+              data-start="0"
+              data-duration="2.0"
+              data-track-index="0"
+              data-composition-src="compositions/components/count-up.html"
+              data-variable-values='{"start":0,"end":12,"prefix":"","suffix":"","accent":"blue","glow":true,"exit":"none"}'
+            ></div>
+            <div id="res-label-sets" class="res-label">Sets</div>
+          </div>
+          <div class="res-stat">
+            <div
+              id="res-count-terms"
+              class="clip res-count"
+              data-composition-id="res-count-terms"
+              data-start="1.7"
+              data-duration="2.3"
+              data-track-index="0"
+              data-composition-src="compositions/components/count-up.html"
+              data-variable-values='{"start":0,"end":86,"prefix":"","suffix":"","accent":"blue","glow":true,"exit":"none"}'
+            ></div>
+            <div id="res-label-terms" class="res-label">Terms</div>
+          </div>
+        </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#res-label-sets", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 0.15);
+          tl.fromTo("#res-label-terms", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 1.85);
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene-result"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-composition-id="scene-generator">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Scene 3 — AI Generator</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Space Grotesk";
+          src: url("assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+          font-weight: 700;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        #root {
+          position: absolute;
+          inset: 0;
+          background: #050708;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          font-family: Inter, sans-serif;
+        }
+        .gen-card {
+          position: relative;
+          width: 1180px;
+          padding: 56px 64px;
+          border-radius: 28px;
+          background: #0e1215;
+          border: 1px solid rgba(34, 229, 238, 0.28);
+          box-shadow: 0 0 70px -15px rgba(34, 229, 238, 0.22);
+          opacity: 0;
+          filter: blur(10px);
+        }
+        .gen-heading {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-family: "Space Grotesk", sans-serif;
+          font-weight: 700;
+          font-size: 42px;
+          color: #22e5ee;
+          opacity: 0;
+        }
+        .gen-sub {
+          margin-top: 18px;
+          font-size: 28px;
+          line-height: 1.5;
+          color: #9ca3af;
+          max-width: 900px;
+          opacity: 0;
+        }
+        .gen-field {
+          margin-top: 36px;
+          width: 100%;
+          height: 150px;
+          border-radius: 16px;
+          background: #050708;
+          border: 1px solid #1f2529;
+          display: flex;
+          align-items: flex-start;
+          padding: 28px 32px;
+          opacity: 0;
+        }
+        .gen-typewriter {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          width: 100%;
+          font: 500 28px/1.3 "JetBrains Mono", monospace;
+          color: #e5e7eb;
+        }
+        .gen-typewriter span {
+          display: inline-block;
+          max-width: calc(var(--gen-type-progress, 0) * 760px);
+          overflow: hidden;
+          white-space: nowrap;
+        }
+        .gen-typewriter i {
+          width: 3px;
+          height: 30px;
+          border-radius: 999px;
+          background: #22e5ee;
+          opacity: var(--gen-caret-opacity, 1);
+          flex: 0 0 auto;
+        }
+        .gen-footer {
+          margin-top: 36px;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          opacity: 0;
+        }
+        .gen-btn {
+          position: relative;
+          padding: 18px 48px;
+          border-radius: 12px;
+          background: #22e5ee;
+          color: #050708;
+          font-family: Inter, sans-serif;
+          font-weight: 700;
+          font-size: 28px;
+        }
+        .gen-btn-label-generating {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-generator" data-width="1920" data-height="1080">
+        <div id="gen-card" class="clip gen-card" data-start="0" data-duration="5.5" data-track-index="0">
+          <div id="gen-heading" class="gen-heading">
+            <span aria-hidden="true">🌙</span>
+            <span>Generate with AI</span>
+          </div>
+          <p id="gen-sub" class="gen-sub">
+            Paste your notes, or upload a PDF or image, and AI turns them into a flashcard set.
+          </p>
+          <div id="gen-field" class="gen-field">
+            <div class="gen-typewriter">
+              <span id="gen-type-text">Mitochondria is the powerhouse of the cell.</span>
+              <i id="gen-caret"></i>
+            </div>
+          </div>
+          <div id="gen-footer" class="gen-footer">
+            <div id="gen-btn" class="gen-btn">
+              <span id="gen-btn-label-default">Generate Flashcards</span>
+              <span id="gen-btn-label-generating" class="gen-btn-label-generating">Generating...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          // card arrives
+          tl.fromTo("#gen-card", { opacity: 0, filter: "blur(10px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power3.out" }, 0);
+          tl.fromTo("#gen-heading", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.14);
+          tl.fromTo("#gen-sub", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.24);
+          tl.fromTo("#gen-field", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.34);
+          tl.fromTo("#gen-footer", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.4);
+
+          // typing — notes type themselves in, caret ticks alongside (root SFX keypress ticks match this window)
+          tl.fromTo(".gen-typewriter", { "--gen-type-progress": 0 }, { "--gen-type-progress": 1, duration: 2.0, ease: "steps(32)" }, 0.55);
+          tl.to("#gen-caret", { "--gen-caret-opacity": 0.15, duration: 0.22, repeat: 10, yoyo: true, ease: "none" }, 0.55);
+          tl.to("#gen-caret", { opacity: 0, duration: 0.15, ease: "power2.out" }, 2.55);
+
+          // button press — beat-locked: 8.52s absolute (local 2.82s = 8.52 - 5.70 scene start)
+          tl.to("#gen-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 2.82);
+          tl.to("#gen-btn", { scale: 1, duration: 0.18, ease: "power3.out" }, 2.9);
+          tl.to("#gen-btn-label-default", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.86);
+          tl.fromTo("#gen-btn-label-generating", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 2.9);
+          // subtle pulse on the "Generating..." label while it holds
+          tl.to("#gen-btn-label-generating", { opacity: 0.55, duration: 0.45, ease: "sine.inOut", repeat: 4, yoyo: true }, 3.1);
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene-generator"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
