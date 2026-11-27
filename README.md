@@ -24,7 +24,7 @@ publicly with a read-only link.
   - PDF text is extracted client-side with [pdf.js](https://mozilla.github.io/pdf.js/)
   - Image text (OCR) is extracted client-side with [tesseract.js](https://github.com/naptha/tesseract.js)
   - The extracted text is sent to a Supabase Edge Function, which calls Groq
-    (`openai/gpt-oss-120b`) to generate the term/definition pairs — the
+    (`llama-3.3-70b-versatile`) to generate the term/definition pairs — the
     number of terms scales with how much text is provided
 - **Quiz mode** — multiple-choice quizzes generated from a flashcard set,
   with attempt history (score, total, date) stored per group
@@ -43,7 +43,7 @@ publicly with a read-only link.
 | Data fetching | TanStack React Query |
 | Forms | Formik + Yup |
 | Backend | Supabase — Postgres, Auth, Storage, Edge Functions |
-| AI | Groq (`openai/gpt-oss-120b`), called from a Supabase Edge Function |
+| AI | Groq (`llama-3.3-70b-versatile`), called from a Supabase Edge Function |
 | Text extraction | pdf.js (PDF), tesseract.js (image OCR) — both run client-side |
 | Hosting | Vercel (frontend), Supabase (backend) |
 
